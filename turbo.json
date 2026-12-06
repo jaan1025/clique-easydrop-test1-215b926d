@@ -1,0 +1,58 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "env": [
+        "NEXT_PUBLIC_ACS_API_BASE_URL",
+        "NEXT_PUBLIC_ACS_APP_ID",
+        "NEXT_PUBLIC_ACS_DEPLOYMENT",
+        "NEXT_PUBLIC_ACS_TARGET_BATCH",
+        "NEXT_PUBLIC_ALLOW_DISABLE_BLOCKING",
+        "NEXT_PUBLIC_API_BASE_URL",
+        "NEXT_PUBLIC_APP_INSIGHTS_CONNECTION_STRING",
+        "NEXT_PUBLIC_APP_INSIGHTS_ROLE_NAME",
+        "NEXT_PUBLIC_AUTH_API_BASE_URL",
+        "NEXT_PUBLIC_CHAIN_ID",
+        "NEXT_PUBLIC_CLQ_APP_ID",
+        "NEXT_PUBLIC_DOMAIN",
+        "NEXT_PUBLIC_GTAG",
+        "NEXT_PUBLIC_IP_INFO_API_BASE_URL",
+        "NEXT_PUBLIC_OTEL_EXPORTER_OTLP_ENDPOINT",
+        "NEXT_PUBLIC_PAYMASTER_API_BASE_URL",
+        "NEXT_PUBLIC_POU_VERIFIER_DID",
+        "NEXT_PUBLIC_POU_WALLET_PROVIDER",
+        "NEXT_PUBLIC_SENTRY_DSN",
+        "NEXT_PUBLIC_START_AT",
+        "NEXT_PUBLIC_VERY_AI_CLIENT_ID",
+        "NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**"
+      ]
+    },
+    "check-types": {
+      "dependsOn": [
+        "^check-types"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {
+      "dependsOn": [
+        "^lint"
+      ]
+    }
+  },
+  "ui": "tui"
+}

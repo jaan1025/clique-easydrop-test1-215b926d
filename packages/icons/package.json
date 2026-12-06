@@ -1,0 +1,35 @@
+{
+  "name": "@airdrop/icons",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": [
+      "./src/*.ts",
+      "./src/*.tsx"
+    ]
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0"
+  },
+  "devDependencies": {
+    "@airdrop/eslint-config": "workspace:*",
+    "@airdrop/typescript-config": "workspace:*",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.28.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@airdrop/shared": "workspace:*",
+    "@airdrop/ui": "workspace:*",
+    "@radix-ui/react-slot": "^1.2.3"
+  },
+  "peerDependencies": {
+    "lucide-react": "^0.513.0",
+    "next": "*",
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}

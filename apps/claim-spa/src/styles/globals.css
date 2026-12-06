@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@import '@airdrop/ui/theme.css';
+
+@source '../../../../packages/ui/src';
+@source '../../../../packages/components/src';
+@source '../../../../packages/icons/src';
+@source '../../../../packages/markdown/src';
+
+@plugin '@tailwindcss/typography';
+
+:root {
+  --font-app-sans: 'Geist Variable';
+  --font-app-mono: 'Geist Mono Variable';
+}

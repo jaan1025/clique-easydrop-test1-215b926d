@@ -1,0 +1,29 @@
+{
+  "name": "@airdrop/airdrop-base",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --root ../.. packages/airdrop-base"
+  },
+  "exports": {
+    "./stream": "./src/stream/index.ts",
+    "./distributor": "./src/distributor/index.ts",
+    "./schedule": "./src/schedule/index.ts",
+    "./scale": "./src/scale.ts",
+    "./schedule/duration-model/fixed-span": "./src/schedule/duration-model/fixed-span.ts",
+    "./schedule/duration-model/calendar-month": "./src/schedule/duration-model/calendar-month.ts"
+  },
+  "dependencies": {
+    "@airdrop/acs-client": "workspace:*",
+    "@airdrop/shared": "workspace:*",
+    "bs58": "^6.0.0",
+    "date-fns": "^4.1.0",
+    "viem": "^2.52.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.17",
+    "typescript": "^7.0.2"
+  }
+}

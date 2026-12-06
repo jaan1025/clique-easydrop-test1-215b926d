@@ -1,0 +1,44 @@
+{
+  "name": "@airdrop/chain-evm-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --root ../.. packages/chain-evm-kit"
+  },
+  "exports": {
+    "./config": "./src/config/index.ts",
+    "./token": "./src/token/index.ts",
+    "./transaction": "./src/transaction/index.ts",
+    "./wallets": "./src/wallets/index.ts",
+    "./errors": "./src/errors/index.ts",
+    "./signing": "./src/signing/index.ts",
+    "./utils": "./src/utils/index.ts",
+    "./query": "./src/query/index.ts",
+    "./react": "./src/react/index.ts"
+  },
+  "peerDependencies": {
+    "@reown/appkit": "^1.8.19",
+    "@reown/appkit-adapter-wagmi": "^1.8.19",
+    "@tanstack/react-query": "^5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "viem": "^2",
+    "wagmi": "^2"
+  },
+  "dependencies": {
+    "@airdrop/acs-client": "workspace:*",
+    "@airdrop/shared": "workspace:*",
+    "@x402/core": "2.21.0",
+    "@x402/evm": "2.21.0",
+    "@x402/extensions": "2.21.0",
+    "@x402/svm": "2.21.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^7.0.2",
+    "viem": "^2.52.0"
+  }
+}

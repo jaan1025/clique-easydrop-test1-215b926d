@@ -1,0 +1,97 @@
+name: Easydrop Pages
+run-name: Easydrop deployment ${{ inputs.deployment_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_id:
+        required: true
+        type: string
+      source_sha:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the release
+        env:
+          RELEASE_SHA: ${{ inputs.source_sha }}
+        run: |
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$RELEASE_SHA" HEAD
+          git checkout --detach "$RELEASE_SHA"
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061
+        with:
+          version: '11.24.0'
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+        id: pages
+      - run: pnpm install --frozen-lockfile
+      - name: Build the claim site
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process'
+          import { readFileSync } from 'node:fs'
+
+          const { campaign } = JSON.parse(readFileSync('easydrop.json', 'utf8'))
+          if (!campaign?.acsUrl || !campaign.appId || !campaign.deployment) {
+            throw new Error('Configure a Campaign in Easydrop and publish to main.')
+          }
+
+          const env = {
+            ...process.env,
+            NEXT_PUBLIC_ACS_API_BASE_URL: campaign.acsUrl,
+            NEXT_PUBLIC_ACS_APP_ID: campaign.appId,
+            NEXT_PUBLIC_ACS_DEPLOYMENT: campaign.deployment,
+          }
+          if (campaign.batch) env.NEXT_PUBLIC_ACS_TARGET_BATCH = campaign.batch
+          else delete env.NEXT_PUBLIC_ACS_TARGET_BATCH
+
+          execFileSync('pnpm', [
+            '--filter', 'claim-spa', 'exec', 'vite', 'build',
+            '--base', process.env.PAGES_BASE_PATH || '/',
+          ], { env, stdio: 'inherit' })
+          NODE
+
+          output=apps/claim-spa/dist/client
+          mkdir -p "$output/flow"
+          cp "$output/index.html" "$output/flow/index.html"
+          cp "$output/index.html" "$output/404.html"
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: apps/claim-spa/dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+        id: deployment

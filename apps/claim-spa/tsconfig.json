@@ -1,0 +1,12 @@
+{
+  "extends": "@airdrop/typescript-config/react-library",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    "paths": { "@/*": ["./src/*"] },
+    "noEmit": true
+  },
+  "include": ["src", "vite.config.ts"]
+}

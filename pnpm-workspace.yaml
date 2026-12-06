@@ -1,0 +1,18 @@
+packages:
+- apps/*
+- packages/*
+minimumReleaseAge: 0
+allowBuilds:
+  '@reown/appkit': false
+  '@sentry/cli': false
+  bigint-buffer: false
+  bufferutil: false
+  esbuild: false
+  keccak: false
+  protobufjs: false
+  utf-8-validate: false
+overrides:
+  '@next/eslint-plugin-next': 16.4.6
+  '@wagmi/connectors': 6.2.0
+  '@wagmi/core': 2.22.1
+  wagmi: 2.19.5

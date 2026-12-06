@@ -1,0 +1,39 @@
+{
+  "name": "@airdrop/components",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": [
+      "./src/*.ts",
+      "./src/*.tsx"
+    ]
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0"
+  },
+  "devDependencies": {
+    "@airdrop/eslint-config": "workspace:*",
+    "@airdrop/typescript-config": "workspace:*",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.28.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@airdrop/markdown": "workspace:*",
+    "@airdrop/shared": "workspace:*",
+    "@airdrop/ui": "workspace:*",
+    "es-toolkit": "^1.43.0",
+    "react-intersection-observer": "^9.16.0",
+    "react-use": "^17.6.0"
+  },
+  "peerDependencies": {
+    "@airdrop/icons": "workspace:*",
+    "lucide-react": "^0.513.0",
+    "next": "*",
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}

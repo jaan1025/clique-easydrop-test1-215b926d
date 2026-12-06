@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 2,
+  "template": {
+    "repository": "CliqueOfficial/clique-airdrop-template-mono",
+    "commit": "892269cffd4ffc507499800e28a401a45488ccbc",
+    "sha256": "3a0a491b73382d04d74e8d3e8bfbeb7b40360599929db6e54245a5b5bbd45ee3",
+    "generatorVersion": 1
+  },
+  "campaign": null
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@airdrop/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./constants": "./src/constants/index.ts",
+    "./env": "./src/env/index.ts",
+    "./errors": "./src/errors/index.ts",
+    "./event": "./src/event/index.ts",
+    "./hooks": "./src/hooks/index.ts",
+    "./state": "./src/state/index.ts",
+    "./utils": "./src/utils/index.ts",
+    "./utils/address": "./src/utils/address.ts",
+    "./utils/number": "./src/utils/number.ts",
+    "./utils/date": "./src/utils/date.ts",
+    "./utils/format-date": "./src/utils/format-date.ts",
+    "./utils/duration": "./src/utils/duration.ts",
+    "./client": "./src/client/index.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --root ../.. packages/shared"
+  },
+  "peerDependencies": {
+    "jotai": "^2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@date-fns/utc": "^2.1.1",
+    "axios": "^1.13.2",
+    "date-fns": "^4.1.0",
+    "eventemitter3": "^5.0.1",
+    "is-mobile": "^5.0.0",
+    "jotai-family": "^1.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.17",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "happy-dom": "^20.3.4",
+    "typescript": "^7.0.2"
+  }
+}

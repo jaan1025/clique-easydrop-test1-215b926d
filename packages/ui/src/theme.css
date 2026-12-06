@@ -1,0 +1,203 @@
+@import 'tw-animate-css';
+
+@source "./components";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --positive: #2ca58d;
+  --positive-foreground: #fafafa;
+  --destructive: #e7000b;
+  --destructive-foreground: #f5f5f5;
+  --disabled: #f5f5f5;
+  --disabled-foreground: #737373;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  --chart-1: #f54900;
+  --chart-2: #009689;
+  --chart-3: #104e64;
+  --chart-4: #ffb900;
+  --chart-5: #fe9a00;
+  --radius: 0.625rem;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #a1a1a1;
+
+  /* @airdrop/registration-ui tokens — tuned for dark UI by default; brand
+     themes (see apply-brand skill) can override these centrally. */
+  --reg-eligible: #a8fc60;
+  --reg-danger: #d1157a;
+  --reg-accent: #01aef0;
+  --reg-card-bg: #141414;
+  --reg-border: #282828;
+  --reg-divider: #363636;
+  --reg-muted-foreground: #aab0b6;
+  --reg-bg: #101010;
+  --reg-gradient-start: #01aef0;
+  --reg-gradient-mid: #d42672;
+  --reg-gradient-end: #f8ec1d;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #0a0a0a;
+  --card-foreground: #fafafa;
+  --popover: #0a0a0a;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --disabled: #262626;
+  --disabled-foreground: #a1a1a1;
+  --positive: #171717;
+  --positive-foreground: #fafafa;
+  --destructive: #82181a;
+  --destructive-foreground: #fb2c36;
+  --border: #262626;
+  --input: #262626;
+  --ring: #525252;
+  --chart-1: #1447e6;
+  --chart-2: #00bc7d;
+  --chart-3: #fe9a00;
+  --chart-4: #ad46ff;
+  --chart-5: #ff2056;
+  --sidebar: #171717;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #1447e6;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #262626;
+  --sidebar-ring: #525252;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-positive: var(--positive);
+  --color-positive-foreground: var(--positive-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* @airdrop/registration-ui — exposed as Tailwind utilities
+     (e.g. `bg-reg-card-bg`, `text-reg-eligible`, `border-reg-border`). */
+  --color-reg-eligible: var(--reg-eligible);
+  --color-reg-danger: var(--reg-danger);
+  --color-reg-accent: var(--reg-accent);
+  --color-reg-card-bg: var(--reg-card-bg);
+  --color-reg-border: var(--reg-border);
+  --color-reg-divider: var(--reg-divider);
+  --color-reg-muted-foreground: var(--reg-muted-foreground);
+  --color-reg-bg: var(--reg-bg);
+  --color-reg-gradient-start: var(--reg-gradient-start);
+  --color-reg-gradient-mid: var(--reg-gradient-mid);
+  --color-reg-gradient-end: var(--reg-gradient-end);
+
+  /* font-family variables */
+  --font-sans: var(--font-app-sans);
+  --font-mono: var(--font-app-mono);
+}
+
+@theme {
+  --text-3xl: 2rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@utility stack {
+  @apply flex flex-col items-stretch;
+}
+
+@utility comfortable-button {
+  @apply sm:min-w-[184px];
+}
+
+@utility linear-bg {
+  background: linear-gradient(180deg, #6e8df6 0%, #3abfe7 100%);
+}
+
+@utility linear-text {
+  background: linear-gradient(90deg, #6e8df6 3.24%, #3abfe7 101.79%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility linear-border {
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(180deg, #6e8df6 0%, #3abfe7 100%) border-box;
+  border: 1px solid transparent;
+}

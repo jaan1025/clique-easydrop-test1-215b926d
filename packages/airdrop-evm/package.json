@@ -1,0 +1,35 @@
+{
+  "name": "@airdrop/airdrop-evm",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --root ../.. packages/airdrop-evm"
+  },
+  "exports": {
+    "./contracts": "./src/contracts/index.ts",
+    "./query": "./src/query/index.ts",
+    "./react": "./src/react/index.ts",
+    "./keys": "./src/query/keys.ts"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "viem": "^2",
+    "wagmi": "^2"
+  },
+  "dependencies": {
+    "@airdrop/acs-client": "workspace:*",
+    "@airdrop/airdrop-base": "workspace:*",
+    "@airdrop/chain-evm-kit": "workspace:*",
+    "@airdrop/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^7.0.2",
+    "viem": "^2.52.0"
+  }
+}
