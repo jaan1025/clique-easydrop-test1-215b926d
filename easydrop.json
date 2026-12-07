@@ -6,5 +6,9 @@
     "sha256": "3a0a491b73382d04d74e8d3e8bfbeb7b40360599929db6e54245a5b5bbd45ee3",
     "generatorVersion": 1
   },
-  "campaign": null
+  "campaign": {
+    "acsUrl": "https://acs-v4.sit.clique-test.tech",
+    "appId": "2559ef28",
+    "deployment": "3e3bd19d-dca4-4182-bdf1-cc98eab6e36b"
+  }
 }
